@@ -16,6 +16,9 @@ public class WordGrid {
     // Each index corresponds to a position in the availableWords list
     List<Integer> finalResult;
 
+    // prefixMap stores every start of word with every index possible
+    // For Example with the dictionary ["cat", "car", "cut"]
+    // The prefix map will be {c: [0,1,2], ca: [1,2], cu: [3]}
     Map<String, List<Integer>> prefixMap;
 
     public WordGrid (int n, String baseSquare, List<String> englishDictionary) {
@@ -62,24 +65,6 @@ public class WordGrid {
         List<Integer> possibleIndices = findPossibleWords(order);
 
         for (int i : possibleIndices) {
-            String word = this.availableWords.get(i);
-
-            // loops through every previous word in square to test of the characters prefix matches the column
-            boolean match = true;
-            if (order > 0) {
-                for (int j = 0; j < order; j++) {
-                    String checkWord = this.getWord(j);
-                    if (checkWord == null)
-                        continue;
-
-                    if (word.charAt(j) != checkWord.charAt(order)) {
-                        match = false;
-                        break;
-                    }
-                }
-                if (!match) continue;
-            }
-
             this.finalResult.set(order, i);
 
             // Checks if square is made up of characters from initial input
@@ -131,6 +116,8 @@ public class WordGrid {
         return this.availableWords.get(wordIndex);
     }
 
+    // findPossibleWords finds all the possible indices for the next word in the square
+    // If order is 0 then all indices are possible
     private List<Integer> findPossibleWords(int order) {
         if (order > 0) {
             StringBuilder prefixBuilder = new StringBuilder();
