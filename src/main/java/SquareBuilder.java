@@ -56,7 +56,7 @@ public class SquareBuilder {
 
         System.out.println("Solution:\n");
 
-        String square = wordGrid.printSquare();
+        String square = wordGrid.printSquare(true);
 
         System.out.println(square);
     }

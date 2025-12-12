@@ -177,6 +177,19 @@ public class WordGridTest {
     }
 
     @Test
+    public void testFindSquare_NoMatch() {
+        int n = 3;
+        String baseSquare = "abbccdeef";
+        List<String> dictionary = List.of("abb", "bcc", "bcd");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        boolean found = wordGrid.findSquare(0);
+
+        assertFalse(found);
+    }
+
+    @Test
     public void testPrintSquare() {
         int n = 4;
         String baseSquare = "aaccdeeeemmnnnoo";
@@ -189,7 +202,7 @@ public class WordGridTest {
         wordGrid.finalResult.set(2, 3);
         wordGrid.finalResult.set(3, 7);
 
-        String square = wordGrid.printSquare();
+        String square = wordGrid.printSquare(true);
         String expectedSquare = "moan\nonce\nacme\nneed";
 
         assertEquals(square, expectedSquare);
@@ -203,7 +216,7 @@ public class WordGridTest {
 
         WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
 
-        String square = wordGrid.printSquare();
+        String square = wordGrid.printSquare(true);
 
         // return null for non existent square
         assertNull(square);

@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class WordGrid {
     int n;
@@ -30,43 +31,54 @@ public class WordGrid {
         for (int i = 0; i < this.availableWords.size(); i++) {
             String word = this.availableWords.get(i);
 
+            boolean match = true;
             if (order > 0) {
-                boolean match = true;
                 for (int j = 0; j < order; j++) {
                     String checkWord = this.getWord(j);
-                    assert checkWord != null;
+                    if (checkWord == null)
+                        continue;
+
                     if (word.charAt(j) != checkWord.charAt(order)) {
                         match = false;
                         break;
                     }
                 }
-                if (!match) {
-                    continue;
-                }
+                if (!match) continue;
             }
 
             this.finalResult.set(order, i);
 
+            String flattenedSquare = this.printSquare(false);
+            if (!WordFinder.wordFits(this.letterMap, flattenedSquare)) {
+                this.finalResult.set(order, null); // undo
+                continue;
+            }
+
             if (this.findSquare(order + 1)) {
                 return true;
             }
+
+            this.finalResult.set(order, null);
         }
 
         return false;
     }
 
-    public String printSquare() {
+
+    public String printSquare(boolean newLine) {
         StringBuilder square = new StringBuilder();
 
         for (int i = 0; i < this.n; i++) {
-            if (i > 0) {
+            if (i > 0 && newLine) {
                 square.append('\n');
             }
 
             String addWord = this.getWord(i);
 
             if (addWord == null) {
-                return null;
+                if (newLine)
+                    return null;
+                return square.toString();
             }
             square.append(this.getWord(i));
         }
