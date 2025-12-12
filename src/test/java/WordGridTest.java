@@ -90,4 +90,34 @@ public class WordGridTest {
         assertTrue(found);
         assertEquals(wordGrid.finalResult, List.of(3, 2, 5));
     }
+
+    @Test
+    public void testFindSquare_NearEnd() {
+        int n = 3;
+        String baseSquare = "abbccdeef";
+        List<String> dictionary = List.of("ace", "edb", "bde", "abc", "bba", "cef", "abf");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        wordGrid.finalResult.set(0, 3);
+
+        boolean found = wordGrid.findSquare(1);
+
+        assertTrue(found);
+        assertEquals(wordGrid.finalResult, List.of(3, 2, 5));
+    }
+
+    @Test
+    public void testFindSquare_Start() {
+        int n = 3;
+        String baseSquare = "abbccdeef";
+        List<String> dictionary = List.of("ace", "edb", "bde", "abc", "bba", "cef", "abf");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        boolean found = wordGrid.findSquare(0);
+
+        assertTrue(found);
+        assertEquals(wordGrid.finalResult, List.of(3, 2, 5));
+    }
 }
