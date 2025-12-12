@@ -21,4 +21,37 @@ public class WordGrid {
 
         this.finalResult = Arrays.asList(new Integer[n]);
     }
+
+    public boolean findSquare(int order) {
+
+        if (order >= n) {
+            return true;
+        }
+
+        for (int i = 0; i < this.availableWords.size(); i++) {
+            String word = this.availableWords.get(i);
+
+            if (order > 0) {
+                boolean match = false;
+                for (int j = 0; j < order; j++) {
+                    String checkWord = this.availableWords.get(j);
+                    if (word.charAt(j) == checkWord.charAt(order)) {
+                        match = true;
+                        break;
+                    }
+                }
+                if (!match) {
+                    continue;
+                }
+            }
+
+            this.finalResult.set(order, i);
+
+            if (this.findSquare(order + 1)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

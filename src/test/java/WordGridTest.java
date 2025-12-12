@@ -56,4 +56,21 @@ public class WordGridTest {
 
         assertEquals(wordGrid.availableWords, List.of());
     }
+
+    @Test
+    public void testFindSquare_End() {
+        int n = 3;
+        String baseSquare = "abbccdeef";
+        List<String> dictionary = List.of("abc", "bde", "cef");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        wordGrid.finalResult.set(0, 0);
+        wordGrid.finalResult.set(1, 1);
+
+        boolean found = wordGrid.findSquare(2);
+
+        assertTrue(found);
+        assertEquals(wordGrid.finalResult, List.of(0, 1, 2));
+    }
 }
