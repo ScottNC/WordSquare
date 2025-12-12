@@ -22,6 +22,10 @@ public class SquareBuilder {
             return;
         }
 
+        if (number < 2) {
+            System.err.println("Integer must be greater than or equal to 2");
+        }
+
         String baseSquare = args[1]; // second argument is the string
 
         System.out.println("Number: " + number);
@@ -40,7 +44,21 @@ public class SquareBuilder {
 
         if (wordGrid.availableWords.isEmpty()) {
             System.err.println("No available words");
+            return;
         }
+
+        boolean found = wordGrid.findSquare(0);
+
+        if (!found) {
+            System.err.println("No solution found");
+            return;
+        }
+
+        System.out.println("Solution:\n");
+
+        String square = wordGrid.printSquare();
+
+        System.out.println(square);
     }
 
     private static List<String> fetchWordList() {

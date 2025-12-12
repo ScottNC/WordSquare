@@ -7,7 +7,6 @@ public class WordGrid {
     List<String> availableWords;
     List<Integer> finalResult;
 
-
     public WordGrid (int n, String baseSquare, List<String> englishDictionary) {
         this.n = n;
         this.letterMap = WordFinder.findLetterCount(baseSquare);
@@ -34,7 +33,8 @@ public class WordGrid {
             if (order > 0) {
                 boolean match = true;
                 for (int j = 0; j < order; j++) {
-                    String checkWord = this.availableWords.get(this.finalResult.get(j));
+                    String checkWord = this.getWord(j);
+                    assert checkWord != null;
                     if (word.charAt(j) != checkWord.charAt(order)) {
                         match = false;
                         break;
@@ -53,5 +53,32 @@ public class WordGrid {
         }
 
         return false;
+    }
+
+    public String printSquare() {
+        StringBuilder square = new StringBuilder();
+
+        for (int i = 0; i < this.n; i++) {
+            if (i > 0) {
+                square.append('\n');
+            }
+
+            String addWord = this.getWord(i);
+
+            if (addWord == null) {
+                return null;
+            }
+            square.append(this.getWord(i));
+        }
+
+        return square.toString();
+    }
+
+    private String getWord(int index) {
+        Integer wordIndex = this.finalResult.get(index);
+        if (wordIndex == null) {
+            return null;
+        }
+        return this.availableWords.get(wordIndex);
     }
 }

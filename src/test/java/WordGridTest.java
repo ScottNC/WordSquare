@@ -175,4 +175,37 @@ public class WordGridTest {
         assertTrue(found);
         assertEquals(wordGrid.finalResult, List.of(0, 4, 6, 7, 1, 5, 2));
     }
+
+    @Test
+    public void testPrintSquare() {
+        int n = 4;
+        String baseSquare = "aaccdeeeemmnnnoo";
+        List<String> dictionary = List.of("once", "cane", "coed", "acme", "dace", "moan", "none", "need", "nada");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        wordGrid.finalResult.set(0, 5);
+        wordGrid.finalResult.set(1, 0);
+        wordGrid.finalResult.set(2, 3);
+        wordGrid.finalResult.set(3, 7);
+
+        String square = wordGrid.printSquare();
+        String expectedSquare = "moan\nonce\nacme\nneed";
+
+        assertEquals(square, expectedSquare);
+    }
+
+    @Test
+    public void testPrintSquare_UnfinishedSquare() {
+        int n = 4;
+        String baseSquare = "aaccdeeeemmnnnoo";
+        List<String> dictionary = List.of("once", "cane", "coed", "acme", "dace", "moan", "none", "need", "nada");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        String square = wordGrid.printSquare();
+
+        // return null for non existent square
+        assertNull(square);
+    }
 }
