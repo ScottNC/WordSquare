@@ -59,29 +59,7 @@ public class WordGrid {
             return true;
         }
 
-        List<Integer> possibleIndices;
-
-        if (order > 0) {
-            StringBuilder prefixBuilder = new StringBuilder();
-
-            for (int j = 0; j < order; j++) {
-                String checkWord = this.getWord(j);
-
-                // Shouldn't reach this
-                if (checkWord == null)
-                    continue;
-
-                prefixBuilder.append(checkWord.charAt(order));
-            }
-
-            String prefix = prefixBuilder.toString();
-
-            possibleIndices = this.prefixMap.getOrDefault(prefix, List.of());
-        } else {
-            possibleIndices = IntStream.rangeClosed(0, this.availableWords.size() - 1)
-                    .boxed()
-                    .collect(Collectors.toList());
-        }
+        List<Integer> possibleIndices = findPossibleWords(order);
 
         for (int i : possibleIndices) {
             String word = this.availableWords.get(i);
@@ -151,5 +129,29 @@ public class WordGrid {
             return null;
         }
         return this.availableWords.get(wordIndex);
+    }
+
+    private List<Integer> findPossibleWords(int order) {
+        if (order > 0) {
+            StringBuilder prefixBuilder = new StringBuilder();
+
+            for (int j = 0; j < order; j++) {
+                String checkWord = this.getWord(j);
+
+                // Shouldn't reach this
+                if (checkWord == null)
+                    continue;
+
+                prefixBuilder.append(checkWord.charAt(order));
+            }
+
+            String prefix = prefixBuilder.toString();
+
+            return this.prefixMap.getOrDefault(prefix, List.of());
+        } else {
+            return IntStream.rangeClosed(0, this.availableWords.size() - 1)
+                    .boxed()
+                    .collect(Collectors.toList());
+        }
     }
 }
