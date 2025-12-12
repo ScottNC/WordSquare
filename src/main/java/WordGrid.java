@@ -18,7 +18,7 @@ public class WordGrid {
 
     // prefixMap stores every start of word with every index possible
     // For Example with the dictionary ["cat", "car", "cut"]
-    // The prefix map will be {c: [0,1,2], ca: [1,2], cu: [3]}
+    // The prefix map will be {c: [0,1,2], ca: [0,1], cu: [2]}
     Map<String, List<Integer>> prefixMap;
 
     public WordGrid (int n, String baseSquare, List<String> englishDictionary) {
