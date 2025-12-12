@@ -32,11 +32,11 @@ public class WordGrid {
             String word = this.availableWords.get(i);
 
             if (order > 0) {
-                boolean match = false;
+                boolean match = true;
                 for (int j = 0; j < order; j++) {
-                    String checkWord = this.availableWords.get(j);
-                    if (word.charAt(j) == checkWord.charAt(order)) {
-                        match = true;
+                    String checkWord = this.availableWords.get(this.finalResult.get(j));
+                    if (word.charAt(j) != checkWord.charAt(order)) {
+                        match = false;
                         break;
                     }
                 }
