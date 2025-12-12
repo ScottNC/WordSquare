@@ -1,11 +1,18 @@
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 public class WordGrid {
+    // n is the length of the word square
     int n;
+
+    // letterMap stores the frequencies of the 26 letters in the base square
     int[] letterMap;
+
+    // availableWords is the subset of words from the dictionary that can form a valid word square
     List<String> availableWords;
+
+    // finalResult holds the indices of the words selected for each row of the word square
+    // Each index corresponds to a position in the availableWords list
     List<Integer> finalResult;
 
     public WordGrid (int n, String baseSquare, List<String> englishDictionary) {
@@ -22,8 +29,13 @@ public class WordGrid {
         this.finalResult = Arrays.asList(new Integer[n]);
     }
 
+    // findSquare is a recursive function that is used to find the next word in a square
+    // It iterates through every available word and checks in the first letters match teh previous words
+    // It will return a boolean based on whether a solution is possible or not
+    // If possible the solution will be saved in this.finalResult
     public boolean findSquare(int order) {
 
+        // If the program reaches here it has a complete square
         if (order >= n) {
             return true;
         }
@@ -31,6 +43,7 @@ public class WordGrid {
         for (int i = 0; i < this.availableWords.size(); i++) {
             String word = this.availableWords.get(i);
 
+            // loops through every previous word in square to test of the characters prefix matches the column
             boolean match = true;
             if (order > 0) {
                 for (int j = 0; j < order; j++) {
@@ -48,6 +61,7 @@ public class WordGrid {
 
             this.finalResult.set(order, i);
 
+            // Checks if square is made up of characters from initial input
             String flattenedSquare = this.printSquare(false);
             if (!WordFinder.wordFits(this.letterMap, flattenedSquare)) {
                 this.finalResult.set(order, null); // undo
@@ -64,7 +78,8 @@ public class WordGrid {
         return false;
     }
 
-
+    // printSquare converts the finalResult to the string the user wants to see
+    // The final string isn't stored in the class it's generated here
     public String printSquare(boolean newLine) {
         StringBuilder square = new StringBuilder();
 
@@ -86,6 +101,7 @@ public class WordGrid {
         return square.toString();
     }
 
+    // getWords finds a word in a square based on the index
     private String getWord(int index) {
         Integer wordIndex = this.finalResult.get(index);
         if (wordIndex == null) {
