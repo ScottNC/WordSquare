@@ -1,5 +1,4 @@
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class WordGrid {
     // n is the length of the word square
@@ -15,6 +14,8 @@ public class WordGrid {
     // Each index corresponds to a position in the availableWords list
     List<Integer> finalResult;
 
+    Map<String, List<Integer>> prefixMap;
+
     public WordGrid (int n, String baseSquare, List<String> englishDictionary) {
         this.n = n;
         this.letterMap = WordFinder.findLetterCount(baseSquare);
@@ -27,6 +28,22 @@ public class WordGrid {
                 .toList();
 
         this.finalResult = Arrays.asList(new Integer[n]);
+
+        Map<String, List<Integer>> prefixMap = new HashMap<>();
+        for (int i = 0; i < this.availableWords.size(); i++) {
+            String word = this.availableWords.get(i);
+
+            // Shouldn't reach this
+            if (word == null) {
+                continue;
+            }
+
+            for (int j = 1; j <= n; j++) {
+                prefixMap.computeIfAbsent(word.substring(0, j), k -> new ArrayList<>()).add(i);
+            }
+        }
+
+        this.prefixMap = prefixMap;
     }
 
     // findSquare is a recursive function that is used to find the next word in a square

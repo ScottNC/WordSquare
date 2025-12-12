@@ -15,10 +15,27 @@ public class WordGridTest {
         WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
 
         assertEquals(wordGrid.availableWords, List.of("cat", "dog", "hat", "tag"));
-        assertEquals(wordGrid.letterMap[0], 2); // Two As
-        assertEquals(wordGrid.letterMap[1], 0); // No Bs
-        assertEquals(wordGrid.letterMap[2], 1); // One C
-        assertEquals(wordGrid.finalResult.size(), 3);
+
+        assertEquals(2, wordGrid.letterMap[0]); // Two As
+        assertEquals(0, wordGrid.letterMap[1]); // No Bs
+        assertEquals(1, wordGrid.letterMap[2]); // One C
+        assertEquals(3, wordGrid.finalResult.size());
+
+        assertEquals(List.of(0), wordGrid.prefixMap.getOrDefault("c", List.of()));
+        assertEquals(List.of(3), wordGrid.prefixMap.getOrDefault("ta", List.of()));
+    }
+
+    @Test
+    public void testInit_SimilarPrefixes() {
+        int n = 3;
+        String baseSquare = "catnutbin";
+        List<String> dictionary = List.of("cat", "nun", "nut", "tin", "can", "nit");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        assertEquals(List.of(0, 4), wordGrid.prefixMap.getOrDefault("ca", List.of()));
+        assertEquals(List.of(1, 2, 5), wordGrid.prefixMap.getOrDefault("n", List.of()));
+        assertEquals(List.of(1, 2), wordGrid.prefixMap.getOrDefault("nu", List.of()));
     }
 
     @Test
@@ -30,9 +47,9 @@ public class WordGridTest {
         WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
 
         assertEquals(wordGrid.availableWords, List.of("cat", "dog", "hat", "tag"));
-        assertEquals(wordGrid.letterMap[0], 2); // Two As
-        assertEquals(wordGrid.letterMap[1], 0); // No Bs
-        assertEquals(wordGrid.letterMap[2], 1); // One C
+        assertEquals(2, wordGrid.letterMap[0]); // Two As
+        assertEquals(0, wordGrid.letterMap[1]); // No Bs
+        assertEquals(1, wordGrid.letterMap[2]); // One C
     }
 
     @Test
@@ -205,7 +222,7 @@ public class WordGridTest {
         String square = wordGrid.printSquare(true);
         String expectedSquare = "moan\nonce\nacme\nneed";
 
-        assertEquals(square, expectedSquare);
+        assertEquals(expectedSquare, square);
     }
 
     @Test
