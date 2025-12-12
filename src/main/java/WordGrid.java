@@ -1,9 +1,13 @@
+import java.util.Arrays;
 import java.util.List;
 
 public class WordGrid {
     int n;
     int[] letterMap;
     List<String> availableWords;
+    List<Integer> finalResult;
+
+
     public WordGrid (int n, String baseSquare, List<String> englishDictionary) {
         this.n = n;
         this.letterMap = WordFinder.findLetterCount(baseSquare);
@@ -14,5 +18,7 @@ public class WordGrid {
                 .filter(s -> s.length() == n)
                 .filter(s -> WordFinder.wordFits(this.letterMap, s))
                 .toList();
+
+        this.finalResult = Arrays.asList(new Integer[n]);
     }
 }

@@ -18,6 +18,7 @@ public class WordGridTest {
         assertEquals(wordGrid.letterMap[0], 2); // Two As
         assertEquals(wordGrid.letterMap[1], 0); // No Bs
         assertEquals(wordGrid.letterMap[2], 1); // One C
+        assertEquals(wordGrid.finalResult.size(), 3);
     }
 
     @Test
