@@ -1,0 +1,58 @@
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class WordGridTest {
+
+    @Test
+    public void testInit() {
+        int n = 3;
+        String baseSquare = "catdoghat";
+        List<String> dictionary = List.of("cat", "dog", "that", "hat", "owl", "tag");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        assertEquals(wordGrid.availableWords, List.of("cat", "dog", "hat", "tag"));
+        assertEquals(wordGrid.letterMap[0], 2); // Two As
+        assertEquals(wordGrid.letterMap[1], 0); // No Bs
+        assertEquals(wordGrid.letterMap[2], 1); // One C
+    }
+
+    @Test
+    public void testInit_Capitals() {
+        int n = 3;
+        String baseSquare = "catdoghat";
+        List<String> dictionary = List.of("CAT", "doG", "tHat", "hat", "owl", "TAg");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        assertEquals(wordGrid.availableWords, List.of("cat", "dog", "hat", "tag"));
+        assertEquals(wordGrid.letterMap[0], 2); // Two As
+        assertEquals(wordGrid.letterMap[1], 0); // No Bs
+        assertEquals(wordGrid.letterMap[2], 1); // One C
+    }
+
+    @Test
+    public void testInit_Characters() {
+        int n = 3;
+        String baseSquare = "catdoghat";
+        List<String> dictionary = List.of("cat12", "dog++", "that", "ha t", "owl", " tag");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        assertEquals(wordGrid.availableWords, List.of("cat", "dog", "hat", "tag"));
+    }
+
+    @Test
+    public void testInit_Empty() {
+        int n = 3;
+        String baseSquare = "bingo";
+        List<String> dictionary = List.of("cat", "dog", "that", "hat", "owl", "tag");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        assertEquals(wordGrid.availableWords, List.of());
+    }
+}

@@ -1,3 +1,10 @@
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.Arrays;
+import java.util.List;
+
 public class SquareBuilder {
 
     public static void main(String[] args) {
@@ -26,5 +33,33 @@ public class SquareBuilder {
         }
 
         System.out.println("String length is square of input number");
+
+        List<String> englishDictionary = fetchWordList();
+
+        WordGrid wordGrid = new WordGrid(number, baseSquare, englishDictionary);
+
+        if (wordGrid.availableWords.isEmpty()) {
+            System.err.println("No available words");
+        }
+    }
+
+    private static List<String> fetchWordList() {
+        String urlString = "http://norvig.com/ngrams/enable1.txt";
+
+        try {
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(urlString))
+                    .build();
+
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            return Arrays.stream(response.body().split("\n")).toList();
+
+        } catch (Exception e) {
+            System.err.println("Error fetching dictionary: " + e.getMessage());
+            e.printStackTrace();
+            return List.of(); // return empty list on error
+        }
     }
 }
