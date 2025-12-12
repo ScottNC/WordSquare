@@ -1,4 +1,6 @@
 import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class WordGrid {
     // n is the length of the word square
@@ -57,7 +59,31 @@ public class WordGrid {
             return true;
         }
 
-        for (int i = 0; i < this.availableWords.size(); i++) {
+        List<Integer> possibleIndices;
+
+        if (order > 0) {
+            StringBuilder prefixBuilder = new StringBuilder();
+
+            for (int j = 0; j < order; j++) {
+                String checkWord = this.getWord(j);
+
+                // Shouldn't reach this
+                if (checkWord == null)
+                    continue;
+
+                prefixBuilder.append(checkWord.charAt(order));
+            }
+
+            String prefix = prefixBuilder.toString();
+
+            possibleIndices = this.prefixMap.getOrDefault(prefix, List.of());
+        } else {
+            possibleIndices = IntStream.rangeClosed(0, this.availableWords.size() - 1)
+                    .boxed()
+                    .collect(Collectors.toList());
+        }
+
+        for (int i : possibleIndices) {
             String word = this.availableWords.get(i);
 
             // loops through every previous word in square to test of the characters prefix matches the column
