@@ -120,4 +120,59 @@ public class WordGridTest {
         assertTrue(found);
         assertEquals(wordGrid.finalResult, List.of(3, 2, 5));
     }
+
+    @Test
+    public void testFindSquare_NoEnd() {
+        int n = 3;
+        String baseSquare = "abbccdeef";
+        List<String> dictionary = List.of("ace", "edb", "bde", "abc", "bba", "abf");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        boolean found = wordGrid.findSquare(0);
+
+        assertFalse(found);
+    }
+
+    @Test
+    public void testFindSquare_Length4() {
+        int n = 4;
+        String baseSquare = "aaccdeeeemmnnnoo";
+        List<String> dictionary = List.of("once", "cane", "coed", "acme", "dace", "moan", "none", "need", "nada");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        boolean found = wordGrid.findSquare(0);
+
+        assertTrue(found);
+        assertEquals(wordGrid.finalResult, List.of(5, 0, 3, 7));
+    }
+
+    @Test
+    public void testFindSquare_Length5() {
+        int n = 5;
+        String baseSquare = "aaaeeeefhhmoonssrrrrttttw";
+        List<String> dictionary = List.of("ashes", "stone", "armor", "arena", "feast", "earth", "amass", "threw");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        boolean found = wordGrid.findSquare(0);
+
+        assertTrue(found);
+        assertEquals(wordGrid.finalResult, List.of(4, 5, 2, 1, 7));
+    }
+
+    @Test
+    public void testFindSquare_Length7() {
+        int n = 7;
+        String baseSquare = "aaaaaaaaabbeeeeeeedddddggmmlloooonnssssrrrruvvyyy";
+        List<String> dictionary = List.of("bravado", "amoebas", "odyssey", "regular", "renamed", "degrade", "analogy", "valuers");
+
+        WordGrid wordGrid = new WordGrid(n, baseSquare, dictionary);
+
+        boolean found = wordGrid.findSquare(0);
+
+        assertTrue(found);
+        assertEquals(wordGrid.finalResult, List.of(0, 4, 6, 7, 1, 5, 2));
+    }
 }
