@@ -26,9 +26,9 @@ This project uses:
 
 Here are a few examples of inputs to run on the command line:
 
-`mvn clean compile exec:java -Dexec.args="4 aaccdeeeemmnnnoo`
+`mvn clean compile exec:java -Dexec.args="4 aaccdeeeemmnnnoo"`
 
-`mvn clean compile exec:java -Dexec.args="5 aaaeeeefhhmoonssrrrrttttw`
+`mvn clean compile exec:java -Dexec.args="5 aaaeeeefhhmoonssrrrrttttw"`
 
 The program will only run of the string has a length equal to the square of the number.
 
