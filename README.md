@@ -78,3 +78,9 @@ If we try every dictionary word at every row, the complexity becomes O(Dⁿ), wh
 The initial solution to the problem was to create a smaller dictionary. Given all words are going to have length n we can filter by length. We can also filter by finding if the letters in a word can be made from the words in the input. We can call the length of the subset F where F<<D so O(Fⁿ) is cheaper. However, as n increases F also increases.
 
 Mapping the prefixes narrows the possible values even further. This is done by storing each possible prefix with an index to the position of the word on the filtered dictionary, F. If P is the average amount of words in each prefix map and P<<F the O(Pⁿ) is the cheapest search method. For example with the dictionary ["cat", "car", "cut", "dog"], the prefix map will be {c: [0,1,2], ca: [0,1], cu: [2], d: [3], do: [3]}.
+
+## Future Work
+
+- Set this up as an API server with input number and string as query parameters.
+- Use dictionaries from other languages or different scripts (i.e French or Greek).
+- Use multithread searching to increase speed.
